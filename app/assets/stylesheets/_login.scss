@@ -1,4 +1,671 @@
+// Variáveis de cores
+$site-red: #FF0043;
+$site-dark: #21292B;
+$primary: #010000;
+
+// Variáveis de fontes (importadas do _custom.scss)
+$font-title: 'Amaranth', sans-serif;
+$font-content: 'Darker Grotesque', sans-serif;
+
+// Garantir que o body tenha altura mínima
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+// Container principal - centralizado perfeitamente
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, $primary 0%, $site-dark 100%);
+  padding: 2rem 1rem;
+  position: relative;
+  overflow: hidden;
+
+  // Efeito de fundo decorativo
+  &::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba($site-red, 0.1) 0%, transparent 70%);
+    animation: pulse 20s ease-in-out infinite;
+    z-index: 0;
+  }
+
+  @keyframes pulse {
+
+    0%,
+    100% {
+      transform: scale(1);
+      opacity: 0.5;
+    }
+
+    50% {
+      transform: scale(1.1);
+      opacity: 0.8;
+    }
+  }
+}
+
+// Wrapper centralizado
+.login-wrapper {
+  width: 100%;
+  max-width: 450px;
+  position: relative;
+  z-index: 1;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Card de login usando Bootstrap - mais bonito
 .login-card {
-  background-color: #21292B;
-  border-radius: 1.5rem;
+  background: linear-gradient(135deg, rgba($site-dark, 0.98) 0%, rgba($site-dark, 0.95) 100%) !important;
+  border-radius: 2rem !important;
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(255, 255, 255, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  position: relative;
+
+  // Efeito de brilho sutil
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    opacity: 0.5;
+  }
+
+  &:hover {
+    transform: translateY(-8px) scale(1.01);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6),
+      0 0 0 1px rgba($site-red, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    border-color: rgba($site-red, 0.3) !important;
+  }
+}
+
+// Logo
+.login-logo {
+  max-width: 120px;
+  height: auto;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+  transition: transform 0.3s ease;
+
+  &:hover {
+    transform: scale(1.05);
+  }
+}
+
+// Aplicar fontes no card de login
+.login-card {
+
+  // Títulos usam Amaranth
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  .h1,
+  .h2,
+  .h3,
+  .h4,
+  .h5,
+  .h6 {
+    font-family: $font-title;
+  }
+
+  // Conteúdo usa Darker Grotesque
+  p,
+  label,
+  input,
+  button,
+  a,
+  span {
+    font-family: $font-content;
+  }
+}
+
+// Wrapper dos grupos de formulário
+.form-group-wrapper {
+  position: relative;
+  margin-bottom: 1.5rem;
+
+  .form-label {
+    display: block;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.3px;
+  }
+}
+
+// Wrapper do input com ícone
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  .input-icon {
+    position: absolute;
+    right: 1rem;
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.5);
+    pointer-events: none;
+    transition: all 0.3s ease;
+    z-index: 2;
+  }
+
+  &:focus-within .input-icon {
+    color: $site-red;
+    transform: scale(1.1);
+  }
+}
+
+// Inputs customizados - mais bonitos
+.login-input {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+  border: 2px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 1rem !important;
+  color: #ffffff !important;
+  padding: 1rem 3rem 1rem 1.25rem !important;
+  font-size: 1rem !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-family: $font-content;
+  letter-spacing: 0.3px;
+
+  &::placeholder {
+    color: rgba(255, 255, 255, 0.4) !important;
+    font-weight: 300;
+  }
+
+  &:focus {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    border-color: $site-red !important;
+    box-shadow: 0 0 0 4px rgba($site-red, 0.15),
+      0 4px 12px rgba($site-red, 0.2) !important;
+    color: #ffffff !important;
+    outline: none;
+    transform: translateY(-2px);
+  }
+
+  &:hover:not(:focus) {
+    border-color: rgba(255, 255, 255, 0.25) !important;
+    background-color: rgba(255, 255, 255, 0.07) !important;
+  }
+}
+
+// Select customizado
+.form-select.login-input {
+  padding: 1rem 1.25rem !important;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 16px 12px;
+  appearance: none;
+  cursor: pointer;
+
+  option {
+    background-color: $site-dark;
+    color: #ffffff;
+  }
+
+  &:invalid {
+    color: rgba(255, 255, 255, 0.4);
+  }
+}
+
+// Tabs de tipo de usuário
+.user-type-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 0.5rem;
+
+  // Estado de erro quando nenhuma tab está selecionada
+  &:has(~ .field_with_errors) {
+    .user-type-tab {
+      border-color: rgba(220, 53, 69, 0.5);
+    }
+  }
+}
+
+// Especificidade maior para garantir que o estilo active seja aplicado
+.login-card .user-type-tab.active,
+.user-type-tabs .user-type-tab.active {
+  background: linear-gradient(135deg, rgba($site-red, 0.5) 0%, rgba($site-red, 0.3) 100%) !important;
+  border: 3px solid $site-red !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 0 5px rgba($site-red, 0.4),
+    0 10px 30px rgba($site-red, 0.5),
+    inset 0 2px 10px rgba($site-red, 0.3),
+    0 0 20px rgba($site-red, 0.3) !important;
+  transform: translateY(-3px) scale(1.02) !important;
+  font-weight: 700 !important;
+
+  &::before {
+    opacity: 1 !important;
+    background: linear-gradient(135deg, rgba($site-red, 0.6) 0%, rgba($site-red, 0.4) 100%) !important;
+  }
+
+  &::after {
+    opacity: 1 !important;
+    width: 1rem !important;
+    height: 1rem !important;
+    box-shadow: 0 0 16px rgba($site-red, 1),
+      0 0 8px rgba($site-red, 0.8) !important;
+    animation: pulse-dot 2s ease-in-out infinite !important;
+  }
+
+  .tab-icon {
+    transform: scale(1.25) !important;
+    filter: grayscale(0) drop-shadow(0 0 12px rgba($site-red, 0.8)) brightness(1.1) !important;
+  }
+
+  .tab-label {
+    font-weight: 700 !important;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5),
+      0 0 8px rgba($site-red, 0.4) !important;
+    color: #ffffff !important;
+  }
+}
+
+// Mensagem de erro para tabs
+.form-group-wrapper {
+  &.field_with_errors {
+    .user-type-tabs {
+      .user-type-tab {
+        border-color: rgba(220, 53, 69, 0.5);
+        animation: shake 0.5s ease;
+      }
+    }
+  }
+}
+
+@keyframes shake {
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-5px);
+  }
+
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+.user-type-tab {
+  background: rgba(255, 255, 255, 0.03);
+  border: 2px solid rgba(255, 255, 255, 0.12);
+  border-radius: 1rem;
+  padding: 1.5rem 1rem;
+  color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: $font-content;
+  font-weight: 500;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba($site-red, 0.1) 0%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: $site-red;
+    opacity: 0;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 8px rgba($site-red, 0.6);
+  }
+
+  .tab-icon {
+    font-size: 2.5rem;
+    line-height: 1;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 1;
+    filter: grayscale(0.3);
+  }
+
+  .tab-label {
+    font-size: 1rem;
+    position: relative;
+    z-index: 1;
+    letter-spacing: 0.3px;
+    font-weight: 600;
+  }
+
+  &:hover:not(.active) {
+    border-color: rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.9);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+
+    &::before {
+      opacity: 0.5;
+    }
+
+    .tab-icon {
+      transform: scale(1.1);
+      filter: grayscale(0);
+    }
+  }
+
+  &.active {
+    background: linear-gradient(135deg, rgba($site-red, 0.4) 0%, rgba($site-red, 0.25) 100%) !important;
+    border: 3px solid $site-red !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 0 5px rgba($site-red, 0.4),
+      0 10px 30px rgba($site-red, 0.5),
+      inset 0 2px 10px rgba($site-red, 0.3),
+      0 0 20px rgba($site-red, 0.3) !important;
+    transform: translateY(-3px) scale(1.02) !important;
+    font-weight: 700 !important;
+
+    &::before {
+      opacity: 1 !important;
+      background: linear-gradient(135deg, rgba($site-red, 0.5) 0%, rgba($site-red, 0.3) 100%) !important;
+    }
+
+    &::after {
+      opacity: 1 !important;
+      width: 1rem !important;
+      height: 1rem !important;
+      box-shadow: 0 0 16px rgba($site-red, 1),
+        0 0 8px rgba($site-red, 0.8) !important;
+      animation: pulse-dot 2s ease-in-out infinite !important;
+    }
+
+    .tab-icon {
+      transform: scale(1.25) !important;
+      filter: grayscale(0) drop-shadow(0 0 12px rgba($site-red, 0.8)) brightness(1.1) !important;
+    }
+
+    .tab-label {
+      font-weight: 700 !important;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5),
+        0 0 8px rgba($site-red, 0.4) !important;
+      color: #ffffff !important;
+    }
+  }
+
+  @keyframes pulse-dot {
+
+    0%,
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    50% {
+      transform: scale(1.2);
+      opacity: 0.8;
+    }
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+// Checkbox customizado - mais bonito
+.remember-check {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.03);
+  }
+
+  .form-check-input {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0;
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    &:checked {
+      background-color: $site-red;
+      border-color: $site-red;
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='M6 10l3 3l6-6'/%3e%3c/svg%3e");
+    }
+
+    &:focus {
+      box-shadow: 0 0 0 4px rgba($site-red, 0.2);
+      border-color: $site-red;
+    }
+
+    &:hover:not(:checked) {
+      border-color: rgba(255, 255, 255, 0.5);
+    }
+  }
+
+  .form-check-label {
+    cursor: pointer;
+    user-select: none;
+    font-size: 0.95rem;
+    transition: color 0.3s ease;
+
+    &:hover {
+      color: rgba(255, 255, 255, 0.9) !important;
+    }
+  }
+}
+
+// Botão de login - muito mais bonito
+.login-btn {
+  background: linear-gradient(135deg, $site-red 0%, darken($site-red, 8%) 100%) !important;
+  border: none !important;
+  border-radius: 1rem !important;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600 !important;
+  font-size: 1rem !important;
+  padding: 1rem 2rem !important;
+  box-shadow: 0 4px 20px rgba($site-red, 0.4),
+    0 2px 8px rgba($site-red, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  font-family: $font-content;
+
+  // Efeito de brilho no hover
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+  }
+
+  &:hover {
+    background: linear-gradient(135deg, lighten($site-red, 3%) 0%, $site-red 100%) !important;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba($site-red, 0.5),
+      0 4px 12px rgba($site-red, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3);
+
+    &::before {
+      left: 100%;
+    }
+  }
+
+  &:active {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 15px rgba($site-red, 0.4),
+      0 2px 6px rgba($site-red, 0.3);
+  }
+
+  &:focus {
+    box-shadow: 0 0 0 4px rgba($site-red, 0.3),
+      0 4px 20px rgba($site-red, 0.4) !important;
+    outline: none;
+  }
+
+  // Efeito de loading (opcional)
+  &:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+  }
+}
+
+// Formulário de login
+.login-form {
+  .form-group-wrapper {
+    animation: fadeIn 0.4s ease-out;
+    animation-fill-mode: both;
+
+    &:nth-child(1) {
+      animation-delay: 0.1s;
+    }
+
+    &:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateX(-10px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+}
+
+// Links de navegação - mais bonitos
+.login-links {
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: center;
+
+  p {
+    margin: 0.75rem 0;
+  }
+
+  a {
+    color: rgba(255, 255, 255, 0.7) !important;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.5rem;
+
+    &:hover {
+      color: $site-red !important;
+      transform: translateX(3px);
+      background-color: rgba(255, 0, 67, 0.1);
+    }
+  }
+
+  .btn-omniauth {
+    width: 100%;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.03) 100%) !important;
+    border: 2px solid rgba(255, 255, 255, 0.15) !important;
+    border-radius: 1rem !important;
+    color: #ffffff !important;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 0.875rem 1.5rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    margin-top: 0.75rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+
+    &:hover {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%) !important;
+      border-color: rgba(255, 255, 255, 0.3) !important;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      color: #ffffff !important;
+    }
+  }
+}
+
+// Alertas customizados
+.login-card .alert {
+  border-radius: 0.75rem;
+  border: none;
+  border-left: 3px solid;
+
+  &.alert-success {
+    background-color: rgba(40, 167, 69, 0.2);
+    color: #90ee90;
+    border-left-color: #28a745;
+  }
+
+  &.alert-danger {
+    background-color: rgba(220, 53, 69, 0.2);
+    color: #ff6b7a;
+    border-left-color: #dc3545;
+  }
+
+  .btn-close {
+    filter: invert(1);
+    opacity: 0.8;
+  }
 }

@@ -1,11 +1,42 @@
 @import "custom";
-@import "bootstrap/scss/bootstrap";
+@import "../../node_modules/bootstrap/scss/bootstrap";
 @import "login";
 
-.btn-site-light, .btn-site-light:hover {
+// Garantir que Bootstrap não sobrescreva as fontes dos títulos (após importar Bootstrap)
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5,
+.h6 {
+  font-family: $font-title !important;
+}
+
+// Garantir que elementos de conteúdo usem Darker Grotesque (após importar Bootstrap)
+p,
+span,
+a,
+button,
+input,
+textarea,
+select,
+label,
+.btn {
+  font-family: $font-content;
+}
+
+.btn-site-light,
+.btn-site-light:hover {
   color: $site-red;
   font-weight: bold;
   border-color: $site-red;
+
   &:hover {
     box-shadow: 0px 0px 0px 1px $site-red;
   }

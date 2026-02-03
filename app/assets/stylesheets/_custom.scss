@@ -1,3 +1,38 @@
+// Variáveis de cores
 $primary: #010000;
 $site-red: #FF0043;
 $site-dart: #21292B;
+
+// Variáveis de fontes
+$font-title: 'Amaranth', sans-serif;
+$font-content: 'Darker Grotesque', sans-serif;
+
+// Aplicar fontes globalmente
+body {
+  font-family: $font-content;
+  font-weight: 400;
+}
+
+// Títulos usam Amaranth
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5,
+.h6 {
+  font-family: $font-title;
+  font-weight: 700;
+}
+
+// Elementos de título também
+.title,
+.page-title,
+.section-title {
+  font-family: $font-title;
+}

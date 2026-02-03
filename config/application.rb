@@ -8,6 +8,9 @@ Bundler.require(*Rails.groups)
 
 module RailsProject
   class Application < Rails::Application
+    config.to_prepare do
+      Devise::RegistrationsController.layout "application"
+    end
     # Initialize configuration defaults for originally generated Rails version.
     config.load_defaults 8.1
 
@@ -23,5 +26,9 @@ module RailsProject
     #
     # config.time_zone = "Central Time (US & Canada)"
     # config.eager_load_paths << Rails.root.join("extras")
+    
+    # Configurar locale padrão para português brasileiro
+    config.i18n.default_locale = :'pt-BR'
+    config.i18n.available_locales = [:en, :'pt-BR']
   end
 end

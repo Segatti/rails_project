@@ -1,5 +1,7 @@
 Rails.application.routes.draw do
-  devise_for :companies
+  # Devise routes devem vir primeiro para evitar conflitos
+  devise_for :users, path: '', path_names: { sign_in: 'login', sign_out: 'logout', sign_up: 'register' }, controllers: { sessions: 'users/sessions', registrations: 'users/registrations', passwords: 'users/passwords' }
+  
   resources :applicants
   resources :vacancies
   resources :companies
@@ -14,5 +16,5 @@ Rails.application.routes.draw do
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
   # Defines the root path route ("/")
-  # root "posts#index"
+  root "companies#index"
 end

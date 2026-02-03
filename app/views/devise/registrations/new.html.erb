@@ -1,29 +1,111 @@
-<h2>Sign up</h2>
+<div class="login-container">
+  <div class="login-wrapper">
+    <div class="card login-card shadow-lg border-0">
+      <div class="card-body p-4 p-md-5">
+        <div class="d-flex align-items-center justify-content-center mb-5">
+          <%= image_tag "moble_logo.png", height: 50, width: 50, alt: "Moble Logo", class: "img-fluid login-logo me-3" %>
+          <div>
+            <h1 class="h2 fw-bold text-white mb-0">Moble</h1>
+            <p class="text-white-50 mb-0">A elite do desenvolvimento mobile</p>
+          </div>
+        </div>
 
-<%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
-  <%= render "devise/shared/error_messages", resource: resource %>
+        <% if notice %>
+          <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <%= notice %>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        <% end %>
 
-  <div class="field">
-    <p><%= f.label :email %></p>
-    <p><%= f.email_field :email, autofocus: true, autocomplete: "email" %></p>
+        <% if alert %>
+          <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <%= alert %>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        <% end %>
+
+        <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { class: "login-form mt-4" }) do |f| %>
+          <%= render "devise/shared/error_messages", resource: resource %>
+
+          <div class="form-group-wrapper mb-4" data-controller="user-type-tabs">
+            <%= f.label :user_type, "Tipo de conta", class: "form-label text-white fw-semibold mb-3" %>
+            <%= f.hidden_field :user_type, data: { "user-type-tabs-target": "hidden" }, required: true, id: "user_type_field" %>
+            <div class="user-type-tabs">
+              <button type="button" 
+                      class="user-type-tab" 
+                      data-value="company"
+                      data-user-type-tabs-target="tab"
+                      data-action="click->user-type-tabs#select"
+                      onclick="selectUserType('company', this)">
+                <span class="tab-icon">🏢</span>
+                <span class="tab-label">Empresa</span>
+              </button>
+              <button type="button" 
+                      class="user-type-tab" 
+                      data-value="employee"
+                      data-user-type-tabs-target="tab"
+                      data-action="click->user-type-tabs#select"
+                      onclick="selectUserType('employee', this)">
+                <span class="tab-icon">👨‍💻</span>
+                <span class="tab-label">Desenvolvedor</span>
+              </button>
+            </div>
+          </div>
+
+          <script>
+            function selectUserType(value, button) {
+              // Atualizar campo hidden
+              const hiddenField = document.getElementById('user_type_field');
+              if (hiddenField) {
+                hiddenField.value = value;
+              }
+              
+              // Remover active de todas as tabs
+              document.querySelectorAll('.user-type-tab').forEach(tab => {
+                tab.classList.remove('active');
+              });
+              
+              // Adicionar active na tab clicada
+              button.classList.add('active');
+            }
+          </script>
+
+          <div class="form-group-wrapper mb-4">
+            <%= f.label :email, class: "form-label text-white fw-semibold mb-2" %>
+            <div class="input-wrapper">
+              <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "form-control form-control-lg login-input", placeholder: "seu@email.com" %>
+              <span class="input-icon">✉</span>
+            </div>
+          </div>
+
+          <div class="form-group-wrapper mb-4">
+            <%= f.label :password, class: "form-label text-white fw-semibold mb-2" %>
+            <% if @minimum_password_length %>
+              <small class="text-white-50 d-block mb-2">(<%= @minimum_password_length %> caracteres no mínimo)</small>
+            <% end %>
+            <div class="input-wrapper">
+              <%= f.password_field :password, autocomplete: "new-password", class: "form-control form-control-lg login-input", placeholder: "••••••••" %>
+              <span class="input-icon">🔒</span>
+            </div>
+          </div>
+
+          <div class="form-group-wrapper mb-4">
+            <%= f.label :password_confirmation, "Confirmar senha", class: "form-label text-white fw-semibold mb-2" %>
+            <div class="input-wrapper">
+              <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "form-control form-control-lg login-input", placeholder: "••••••••" %>
+              <span class="input-icon">🔒</span>
+            </div>
+          </div>
+
+          <div class="d-grid mb-4">
+            <%= f.submit "Cadastrar", class: "btn btn-primary btn-lg fw-semibold login-btn" %>
+          </div>
+        <% end %>
+
+        <div class="login-links">
+          <%= render "devise/shared/links" %>
+        </div>
+      </div>
+    </div>
   </div>
-
-  <div class="field">
-    <p><%= f.label :password %></p>
-    <% if @minimum_password_length %>
-      <p><em>(<%= @minimum_password_length %> characters minimum)</em></p>
-    <% end %>
-    <p><%= f.password_field :password, autocomplete: "new-password" %></p>
-  </div>
-
-  <div class="field">
-    <p><%= f.label :password_confirmation %></p>
-    <p><%= f.password_field :password_confirmation, autocomplete: "new-password" %></p>
-  </div>
-
-  <div class="actions">
-    <%= f.submit "Sign up" %>
-  </div>
-<% end %>
-
-<%= render "devise/shared/links" %>
+</div>
